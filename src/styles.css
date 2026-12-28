@@ -1,0 +1,119 @@
+:root {
+  color-scheme: dark;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #dce2e8;
+  background: #0b1016;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(600px, 1fr) auto;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 28px; }
+h1 { margin: 0; font-size: 22px; }
+header p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
+a { color: #6db3ff; }
+footer { min-height: 1.5em; color: #9aa7b4; }
+
+section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #26313c;
+  border-radius: 8px;
+  background: #111820;
+}
+[role="alert"] { margin: 0; padding: 4px 12px; color: #ffb4a8; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 10px 12px; }
+.controls > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.controls label { display: flex; align-items: center; gap: 6px; margin-right: 6px; }
+.controls input { margin: 0; accent-color: #409cff; }
+.controls input[type="range"] { width: 100px; }
+.controls input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+button, .controls .button {
+  max-width: 220px;
+  margin: 0;
+  padding: 2px 10px;
+  overflow: hidden;
+  border: 1px solid #33414e;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button[aria-pressed="true"], .button[data-pressed="true"] { border-color: #409cff; background: #17395e; }
+.button:focus-within { outline: 2px solid #409cff; }
+button:disabled { opacity: 0.45; cursor: default; }
+.palette { display: flex; align-items: center; gap: 6px; }
+.palette span { width: 26px; height: 10px; border-radius: 2px; }
+
+.viewer {
+  display: grid;
+  flex: 1;
+  grid-template: "readout readout" auto "surface map" minmax(0, 1fr) "surface section" 210px / minmax(0, 1fr) minmax(0, 34%);
+  min-height: 0;
+  transition: opacity 0.2s;
+}
+.viewer[aria-busy="true"] { opacity: 0.6; }
+.readout { display: flex; flex-wrap: wrap; grid-area: readout; gap: 0 22px; margin: 0; padding: 0 12px 6px; font-variant-numeric: tabular-nums; }
+.readout div { display: flex; gap: 6px; }
+.readout dt { color: #9aa7b4; }
+.readout dd { margin: 0; }
+.notice { margin: 0; padding: 20px 12px; }
+
+/* A finger turns the surface. On the other charts it scrolls the page, and a move that starts sideways goes to the chart. */
+.surface { grid-area: surface; min-height: 0; touch-action: none; }
+.map { position: relative; grid-area: map; min-height: 0; touch-action: pan-y; }
+.section { grid-area: section; min-height: 0; touch-action: pan-y; }
+.chart { height: 100%; }
+.chart .pe-control canvas:focus { outline: none; }
+/* The dialogs of the charts have dark text, so they need the light colors of the browser. */
+dialog { color-scheme: light; }
+
+main[data-dragging="true"] section { border-color: #409cff; box-shadow: 0 0 0 3px #409cff; }
+
+.popup {
+  --width: 140px;
+  position: absolute;
+  top: clamp(4px, var(--y) - 90px, 100% - 90px);
+  left: min(var(--x) + 18px, 100% - var(--width));
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1px 12px;
+  box-sizing: border-box;
+  width: var(--width);
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #33414e;
+  border-top: 3px solid #409cff;
+  border-radius: 6px;
+  background: rgb(11 16 22 / 90%);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 50%);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.popup dt { color: #9aa7b4; }
+.popup dd { margin: 0; text-align: right; }
+
+@media (max-width: 800px), (max-height: 500px) {
+  html, body, #root { height: auto; }
+  main { grid-template-rows: auto; height: auto; padding: 10px; }
+  .viewer { flex: none; grid-template: "readout" auto "surface" 340px "map" 340px "section" 180px / minmax(0, 1fr); }
+}
