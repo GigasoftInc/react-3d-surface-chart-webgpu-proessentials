@@ -10,6 +10,7 @@ bright is high, dark is low. TypeScript, drawn on WebGPU by the C++ engine of Pr
 
 - [React chart library](https://gigasoft.com/react-chart-library), what the library does
 - [proessentials-react on npm](https://www.npmjs.com/package/proessentials-react)
+- [React real-time 3D surface](https://github.com/GigasoftInc/react-realtime-3d-surface-spectrogram-webgpu-proessentials), a ripple tank and a 3D spectrogram, all points new in every picture
 - [28 React chart examples](https://github.com/GigasoftInc/react-chart-examples-typescript-proessentials), one file each: line, bar, pie, contour, real-time, 3D
 - [React 3D surface, heatmap and candlestick examples](https://github.com/GigasoftInc/proessentials-js-react-charts), a smaller start with four charts
 - [React real-time heatmap](https://github.com/GigasoftInc/react-realtime-heatmap-spectrogram-proessentials), live audio spectrogram with microphone
